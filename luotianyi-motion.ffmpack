@@ -1,0 +1,625 @@
+{
+  "format_version": 1,
+  "name": "像素天依·矢量动效",
+  "version": "1.0.0",
+  "author": "Gong-Yie",
+  "min_ffc_version": "2.1.2",
+  "motions": [
+    {
+      "id": "anchored-drag",
+      "name": "迎风轻倾",
+      "description": "快速移动时向一侧轻倾，停下后回正。",
+      "applies_to": [
+        "move"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "speed_min",
+          "label": "起始速度",
+          "type": "float",
+          "default": 120,
+          "min": 0,
+          "max": 450,
+          "step": 10,
+          "unit": " px/s"
+        },
+        {
+          "key": "speed_max",
+          "label": "峰值速度",
+          "type": "float",
+          "default": 1350,
+          "min": 600,
+          "max": 3000,
+          "step": 50,
+          "unit": " px/s"
+        },
+        {
+          "key": "smoothing_ms",
+          "label": "速度平滑",
+          "type": "float",
+          "default": 38,
+          "min": 10,
+          "max": 100,
+          "step": 2,
+          "unit": " ms"
+        },
+        {
+          "key": "attack_ms",
+          "label": "倾斜时间",
+          "type": "float",
+          "default": 95,
+          "min": 40,
+          "max": 220,
+          "step": 5,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "label": "回正时间",
+          "type": "float",
+          "default": 135,
+          "min": 45,
+          "max": 300,
+          "step": 5,
+          "unit": " ms"
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -4.5
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        },
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0.97
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      },
+      "move_driver": "speed"
+    },
+    {
+      "id": "path-morph",
+      "name": "换装小跳",
+      "description": "新指针从点击位置弹出，短暂放大后回到原尺寸。",
+      "applies_to": [
+        "switch"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              0.87
+            ],
+            [
+              0.48,
+              1.045
+            ],
+            [
+              0.8,
+              0.995
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        },
+        "opacity": {
+          "keys": [
+            [
+              0,
+              0.86
+            ],
+            [
+              0.35,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "primary-press",
+      "name": "轻轻点头",
+      "description": "按下时轻缩，随后弹回。",
+      "applies_to": [
+        "click"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.29,
+              0.89
+            ],
+            [
+              0.68,
+              1.04
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        },
+        "rotate_deg": {
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.29,
+              2
+            ],
+            [
+              0.68,
+              -0.7
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "squeeze",
+      "name": "团子弹跳",
+      "description": "轻轻压扁，再沿主轴伸展。",
+      "applies_to": [
+        "click"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "scale_along": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.33,
+              0.86
+            ],
+            [
+              0.72,
+              1.06
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        },
+        "scale_across": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.33,
+              1.07
+            ],
+            [
+              0.72,
+              0.97
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "secondary-wing",
+      "name": "歪头看看",
+      "description": "向一侧歪头，回正时略微反摆。",
+      "applies_to": [
+        "click"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.37,
+              -7
+            ],
+            [
+              0.75,
+              1.4
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        },
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.37,
+              0.96
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "scroll-spinner",
+      "name": "随轮摇摆",
+      "description": "顺着滚轮方向轻摆，反向小幅回弹。",
+      "applies_to": [
+        "scroll"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.23,
+              8
+            ],
+            [
+              0.58,
+              -2.8
+            ],
+            [
+              0.82,
+              0.8
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "magnify-focus",
+      "name": "天依探头",
+      "description": "快速晃动鼠标时放大，松开后逐渐复原。",
+      "applies_to": [
+        "finder"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2.4
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "double-tap-pulse",
+      "name": "双拍拍",
+      "description": "两次短促的节拍，第二拍稍强。",
+      "applies_to": [
+        "double_click"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.18,
+              0.925
+            ],
+            [
+              0.39,
+              1.035
+            ],
+            [
+              0.61,
+              0.9
+            ],
+            [
+              0.83,
+              1.05
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "long-press-charge",
+      "name": "蓄力起跳",
+      "description": "长按时先收紧再抬起，松开时恢复。",
+      "applies_to": [
+        "long_press"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "amplitude",
+          "label": "动效幅度",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.26,
+              0.96
+            ],
+            [
+              0.78,
+              1.09
+            ],
+            [
+              1,
+              1.07
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        },
+        "rotate_deg": {
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.78,
+              -3
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "amount": "amplitude",
+          "interpolation": "smoothstep"
+        }
+      }
+    }
+  ],
+  "presets": {
+    "move": {
+      "motion": "anchored-drag"
+    },
+    "switch": {
+      "motion": "path-morph",
+      "duration_ms": 220
+    },
+    "click_left": {
+      "motion": "primary-press",
+      "duration_ms": 180
+    },
+    "click_middle": {
+      "motion": "squeeze",
+      "duration_ms": 180
+    },
+    "click_right": {
+      "motion": "secondary-wing",
+      "duration_ms": 180
+    },
+    "scroll": {
+      "motion": "scroll-spinner",
+      "duration_ms": 360
+    },
+    "finder": {
+      "motion": "magnify-focus"
+    },
+    "double_click_left": {
+      "motion": "double-tap-pulse",
+      "duration_ms": 220
+    },
+    "double_click_middle": {
+      "motion": "double-tap-pulse",
+      "duration_ms": 220
+    },
+    "double_click_right": {
+      "motion": "double-tap-pulse",
+      "duration_ms": 220
+    },
+    "long_press_left": {
+      "motion": "long-press-charge",
+      "duration_ms": 240
+    },
+    "long_press_middle": {
+      "motion": "long-press-charge",
+      "duration_ms": 240
+    },
+    "long_press_right": {
+      "motion": "long-press-charge",
+      "duration_ms": 240
+    }
+  }
+}
